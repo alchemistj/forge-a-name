@@ -1,0 +1,35 @@
+# Example Compose file for running the Namecheap proxy in isolation
+# on a DigitalOcean Droplet alongside other services.
+#
+# Usage (from repository root):
+#   docker compose -f services/namecheap-proxy/docker-compose.yml up -d --build
+#
+# Bind only to localhost if you put Caddy/Nginx in front, or expose
+# a dedicated host port that does not collide with other apps.
+
+services:
+  namecheap-proxy:
+    build:
+      context: ../..
+      dockerfile: services/namecheap-proxy/Dockerfile
+    container_name: forge-namecheap-proxy
+    restart: unless-stopped
+    ports:
+      # Change host port if 3001 is already used on the Droplet
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
