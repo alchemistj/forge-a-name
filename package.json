@@ -1,0 +1,28 @@
+{
+  "name": "forge-a-name",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fluid Frame Domain Finder — BustAName-style domain discovery tool",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @forge/web --filter @forge/namecheap-proxy dev",
+    "dev:web": "pnpm --filter @forge/web dev",
+    "dev:proxy": "pnpm --filter @forge/namecheap-proxy dev",
+    "build": "pnpm -r --filter \"./packages/*\" build && pnpm --filter @forge/web build && pnpm --filter @forge/namecheap-proxy build",
+    "build:web": "pnpm --filter @forge/web build",
+    "build:proxy": "pnpm --filter @forge/namecheap-proxy build",
+    "test": "pnpm -r test",
+    "test:domain-core": "pnpm --filter @forge/domain-core test",
+    "test:web": "pnpm --filter @forge/web test",
+    "test:proxy": "pnpm --filter @forge/namecheap-proxy test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

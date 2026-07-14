@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApiResponse Status="OK" xmlns="http://api.namecheap.com/xml.response">
+  <Errors />
+  <CommandResponse Type="namecheap.domains.check">
+    <DomainCheckResult Domain="one.com" Available="true" IsPremiumName="false" />
+    <DomainCheckResult Domain="two.com" Available="false" IsPremiumName="false" />
+    <DomainCheckResult Domain="three.com" Available="true" IsPremiumName="true" PremiumRegistrationPrice="100" PremiumRenewalPrice="100" Currency="USD" />
+  </CommandResponse>
+</ApiResponse>

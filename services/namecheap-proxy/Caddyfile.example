@@ -1,0 +1,16 @@
+# Optional Caddy reverse-proxy example for HTTPS in front of the Namecheap proxy.
+# Place this on the Droplet without modifying other sites' Caddyfiles beyond
+# adding a new site block.
+
+# forge-proxy.example.com {
+#     reverse_proxy 127.0.0.1:3001
+#
+#     # Optional: restrict to Vercel egress IPs or your VPN
+#     # @allowed {
+#     #     remote_ip 1.2.3.4
+#     # }
+#     # handle @allowed {
+#     #     reverse_proxy 127.0.0.1:3001
+#     # }
+#     # respond "Forbidden" 403
+# }
